@@ -203,4 +203,12 @@ public class PlayerLedgeGrab : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(ledge.transform.forward);
         transform.position = edgePoint - ledge.transform.forward * wallDistance - Vector3.up * hangHeight;
     }
+
+    void OnDrawGizmos()
+    {
+            Gizmos.color = Color.yellow;
+
+        Vector3 center = transform.position + Vector3.up * detectHeight + transform.forward * detectForward;
+        Gizmos.DrawWireSphere(center, detectRadius);
+    }
 }
